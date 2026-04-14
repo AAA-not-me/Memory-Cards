@@ -45,8 +45,8 @@ public class MemoryCards {
         cardSet = new ArrayList<Card>();
         for (String cardName : cardList) { 
             //load each card Image
-            Image cardImg = new ImageIcon(getClass().getResource("assests/img/"+cardName+".jpg")).getImage();
-            ImageIcon cardImageIcon = new ImageIcon (cardImg.getScaledInstance(cardWidth,cardHeight,java.awt.Image.SCALE_SMOOTH));
+            Image cardImg = new ImageIcon(getClass().getResource("assests/img/"+cardName+".jpg")).getImage(); // load
+            ImageIcon cardImageIcon = new ImageIcon (cardImg.getScaledInstance(cardWidth,cardHeight,java.awt.Image.SCALE_SMOOTH)); // scale
             
             //create card object and add to cardSet
             Card card = new Card(cardName,cardImageIcon);
@@ -78,16 +78,67 @@ public class MemoryCards {
     int boardHeight = rows * cardHeight; //5*128 =640 px
     
     JFrame frame = new JFrame("AAA MemoryCards");
+    JLabel textLabel = new JLabel();
+    JPanel textPanel = new JPanel();
+    JPanel boardPanel = new JPanel();
+    JPanel restartGamePanel = new JPanel();
+    JButton restartButton = new JButton();
+
+
+    int errorCount =0;
+    ArrayList <JButton> board;
+
+
 
     MemoryCards() {
         System.out.println("Memory Cards Game");
         setupCards();
         shuffleCards();
 
-        frame.setVisible(true);
+       
+        frame.setLayout(new BorderLayout());
         frame.setSize(boardWidth,boardHeight);
         frame.setLocationRelativeTo(null);  //place the window at the center of our screen
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        textLabel.setFont(new Font("",Font.PLAIN,20));
+        textLabel.setHorizontalAlignment(JLabel.CENTER);
+        textLabel.setText("Errors: "+Integer.toString(errorCount));
+
+        textPanel.setPreferredSize(new Dimension(boardWidth,30));
+        textPanel.add(textLabel);
+        frame.add(textPanel,BorderLayout.NORTH);
+       // card game board
+        board =new ArrayList <JButton> ();  //to keeping track of all the buttons
+        boardPanel.setLayout(new GridLayout(rows,columns));
+        
+        for(int i=0;i<cardSet.size();i++){
+            JButton tile = new JButton();
+            tile.setPreferredSize(new Dimension(cardWidth,cardHeight));
+            tile.setOpaque(true);
+            tile.setIcon(cardSet.get(i).cardImageIcon);
+            tile.setFocusable(false);
+            board.add(tile);
+            boardPanel.add(tile);
+
+        }
+        frame.add(boardPanel);
+        
+        //restart game button
+        restartButton.setFont(new Font("",Font.PLAIN,16));
+        restartButton.setText("Replay");
+        restartButton.setPreferredSize (new Dimension (boardWidth,30));
+        restartButton.setFocusable(false);
+        restartGamePanel.add(restartButton);
+        frame.add(restartGamePanel,BorderLayout.SOUTH);
+
+
+        frame.pack(); // recalculate the width and height of the window after add all the componenets
+        frame.setVisible(true);
     }
+
+
+
+
 }
